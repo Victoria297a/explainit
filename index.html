@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f5f4b" />
+  <meta name="description" content="Paste anything and get a clear explanation with zero judgment." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Explain It Like I'm Dumb</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">ZERO JUDGMENT LEARNING</p>
+      <h1>Explain It Like I'm Dumb</h1>
+      <p class="subhead">Paste, share, or quick-paste from your phone and get clean explanations instantly.</p>
+      <div class="hero-actions">
+        <button id="pasteClipBtn" class="btn btn-secondary" type="button">Paste From Clipboard</button>
+        <button id="pasteExplainBtn" class="btn" type="button">Paste + Explain</button>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+    </header>
+
+    <section class="panel controls" aria-label="Explanation controls">
+      <div class="field-group">
+        <label for="provider">AI provider</label>
+        <select id="provider">
+          <option value="local" selected>Local (offline)</option>
+          <option value="gemini">Gemini</option>
+          <option value="bggpt">BGgpt</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="difficulty">Difficulty level</label>
+        <select id="difficulty">
+          <option value="eli5">ELI5</option>
+          <option value="student" selected>Student</option>
+          <option value="expert">Expert</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="domain">Domain mode</label>
+        <select id="domain">
+          <option value="general" selected>General</option>
+          <option value="legal">Legal</option>
+          <option value="academic">Academic</option>
+          <option value="finance">Finance</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="language">Output language</label>
+        <select id="language">
+          <option value="en" selected>English</option>
+          <option value="bg">Bulgarian</option>
+          <option value="de">German</option>
+        </select>
+      </div>
+      <button id="explainBtn" class="btn" type="button">Explain Full Text</button>
+    </section>
+
+    <section class="panel" aria-label="AI provider settings">
+      <div class="panel-head">
+        <h2>AI Settings</h2>
+        <button id="saveSettingsBtn" class="btn btn-secondary" type="button">Save Settings</button>
+      </div>
+      <div class="settings-grid">
+        <div class="field-group">
+          <label for="model">Model</label>
+          <input id="model" type="text" placeholder="Optional override model" />
+        </div>
+      </div>
+      <p class="hint">Keys now live on the server in environment variables. This UI only stores provider and optional model override.</p>
+    </section>
+
+    <section class="panel">
+      <label for="sourceText">Input text</label>
+      <textarea id="sourceText" rows="10" placeholder="Paste any complex text here..."></textarea>
+      <p class="hint">Tip: share selected text from another app into this PWA, or use your phone shortcut to open then paste fast.</p>
+    </section>
+
+    <section class="panel paragraph-tool" aria-label="Paragraph explain tool">
+      <div class="panel-head">
+        <h2>Explain This Paragraph</h2>
+        <button id="scanParagraphsBtn" class="btn btn-secondary" type="button">Find Paragraphs</button>
+      </div>
+      <div id="paragraphList" class="paragraph-list"></div>
+    </section>
+
+    <section class="panel output" aria-label="Explanation output">
+      <h2>Simplified Output</h2>
+      <article id="result"></article>
+      <button id="copyOutputBtn" class="btn btn-secondary" type="button">Copy Output</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "name": "Explain It Like I'm Dumb",
+  "short_name": "ExplainIt",
+  "description": "Paste or share complex text and get simple explanations with no judgment.",
+  "start_url": "/?quickPaste=1",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf9f0",
+  "theme_color": "#0f5f4b",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "shortcuts": [
+    {
+      "name": "Quick Paste",
+      "short_name": "Quick Paste",
+      "description": "Open and paste text from clipboard fast.",
+      "url": "/?quickPaste=1",
+      "icons": [
+        {
+          "src": "icons/icon.svg",
+          "sizes": "512x512"
+        }
+      ]
+    }
+  ]
+}
